@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/rounded_dialog_bg">
+
+    <TextView
+        android:id="@+id/txtTitleLevelDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chọn cấp độ"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp"
+        android:textColor="#333333"/>
+
+    <Button
+        android:id="@+id/btnLvl1"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Cấp độ 1"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="#FF5252"
+        app:cornerRadius="12dp"/>
+
+    <Button
+        android:id="@+id/btnLvl2"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Cấp độ 2"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="#FFC107"
+        app:cornerRadius="12dp"/>
+
+    <Button
+        android:id="@+id/btnLvl3"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Cấp độ 3"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="#4FC3F7"
+        app:cornerRadius="12dp"/>
+
+    <Button
+        android:id="@+id/btnLvl4"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Cấp độ 4"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="#2196F3"
+        app:cornerRadius="12dp"/>
+
+    <Button
+        android:id="@+id/btnLvl5"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Cấp độ 5"
+        android:backgroundTint="#4CAF50"
+        app:cornerRadius="12dp"/>
+
+</LinearLayout>

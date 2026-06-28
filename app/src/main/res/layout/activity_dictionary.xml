@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarDict"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#FFFFFF"
+        app:navigationIcon="@drawable/ic_close"
+        app:title="Tra từ điển Hàn - Việt" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <EditText
+                android:id="@+id/editSearch"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Nhập từ tiếng Hàn..."
+                android:background="@drawable/edittext_bg"
+                android:paddingHorizontal="16dp"
+                android:drawableEnd="@drawable/ic_search"/>
+
+            <Button
+                android:id="@+id/btnDoSearch"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="TRA CỨU"
+                android:layout_marginTop="12dp"
+                app:cornerRadius="28dp"
+                android:backgroundTint="#2196F3"/>
+
+            <LinearLayout
+                android:id="@+id/layoutResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="30dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtWord"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="학교"
+                        android:textSize="36sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"/>
+
+                    <ImageButton
+                        android:id="@+id/btnSpeak"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="15dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_volume_up"
+                        app:tint="#2196F3"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtPhonetic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="[학꾜] • Danh từ"
+                    android:textColor="#757575"
+                    android:textSize="16sp"
+                    android:layout_marginTop="4dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Từ đồng nghĩa:"
+                    android:textStyle="bold"
+                    android:layout_marginTop="20dp"
+                    android:textColor="#333333"/>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupSynonyms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:chipSpacing="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Định nghĩa cô đọng:"
+                    android:textStyle="bold"
+                    android:layout_marginTop="20dp"
+                    android:textColor="#333333"/>
+
+                <LinearLayout
+                    android:id="@+id/listMeanings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="10dp"/>
+
+                <LinearLayout
+                    android:id="@+id/layoutExample"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#E3F2FD"
+                    android:padding="16dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone"> <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💡 Ví dụ từ điển:"
+                    android:textStyle="bold"
+                    android:textColor="#1976D2"
+                    android:textSize="13sp"/>
+
+                    <TextView
+                        android:id="@+id/txtExampleKor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Ví dụ tiếng Hàn sẽ hiện ở đây"
+                        android:textSize="16sp"
+                        android:textColor="#333333"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/txtExampleVie"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="(Bản dịch tiếng Việt tương ứng)"
+                        android:textSize="14sp"
+                        android:textColor="#546E7A"
+                        android:textStyle="italic"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnFinalSave"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="THÊM VÀO SỔ TAY"
+                    android:layout_marginTop="30dp"
+                    app:cornerRadius="28dp"
+                    android:backgroundTint="#4CAF50"/>
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/loading"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="30dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

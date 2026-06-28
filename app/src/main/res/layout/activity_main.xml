@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFFFFF">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="30dp">
+
+        <!-- Nút Xuất dữ liệu ở góc -->
+        <ImageButton
+            android:id="@+id/btnExportData"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_share"
+            app:tint="#757575"
+            android:contentDescription="Export Data" />
+
+        <LinearLayout
+            android:id="@+id/linearLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/rounded_header_bg"
+            android:gravity="center_vertical"
+            android:padding="10dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/notebookIcon"
+                android:src="@drawable/log_wood_svgrepo_com"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="Notebook Icon" />
+
+            <TextView
+                android:id="@+id/txtTotalVocab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sổ tay đã có 0 từ"
+                android:textColor="#333333"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/chartLayout"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_below="@+id/linearLayout"
+            android:layout_marginTop="30dp"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:baselineAligned="false">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/countLvl1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#333333" />
+                <View android:id="@+id/barLvl1" android:layout_width="40dp" android:layout_height="10dp" android:layout_marginTop="4dp" android:background="@color/mochi_red" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="1" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/countLvl2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#333333" />
+                <View android:id="@+id/barLvl2" android:layout_width="40dp" android:layout_height="10dp" android:layout_marginTop="4dp" android:background="@color/mochi_yellow" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="2" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/countLvl3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#333333" />
+                <View android:id="@+id/barLvl3" android:layout_width="40dp" android:layout_height="10dp" android:layout_marginTop="4dp" android:background="@color/mochi_blue" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="3" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/countLvl4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#333333" />
+                <View android:id="@+id/barLvl4" android:layout_width="40dp" android:layout_height="10dp" android:layout_marginTop="4dp" android:background="@color/mochi_purple" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="4" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/countLvl5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#333333" />
+                <View android:id="@+id/barLvl5" android:layout_width="40dp" android:layout_height="10dp" android:layout_marginTop="4dp" android:background="@color/mochi_green" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="5" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EEEEEE"
+            android:layout_below="@id/chartLayout"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:id="@+id/txtReadyCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/divider"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:text="Đang kiểm tra dữ liệu..."
+            android:textColor="#333333"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnStartReview"
+            android:layout_width="wrap_content"
+            android:layout_height="55dp"
+            android:layout_below="@id/txtReadyCount"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="15dp"
+            android:backgroundTint="#4CAF50"
+            android:paddingHorizontal="60dp"
+            android:text="ÔN TẬP NGAY"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            app:cornerRadius="28dp"
+            android:elevation="4dp"/>
+
+        <LinearLayout
+            android:id="@+id/actionButtonsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/btnStartReview"
+            android:layout_marginTop="25dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:baselineAligned="false">
+
+            <Button
+                android:id="@+id/btnImport"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Thêm từ vựng"
+                android:textColor="#333333"
+                app:icon="@android:drawable/ic_menu_add" />
+
+            <Button
+                android:id="@+id/btnDict"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Tra từ điển"
+                android:textColor="#333333"
+                app:icon="@android:drawable/ic_menu_search" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/actionButtonsLayout"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:baselineAligned="false">
+
+            <Button
+                android:id="@+id/btnFlashcard"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="FLASHCARD"
+                android:textColor="#2196F3"
+                app:strokeColor="#2196F3"
+                app:icon="@android:drawable/ic_menu_today"
+                app:cornerRadius="20dp" />
+
+            <Button
+                android:id="@+id/btnMatchGame"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="GHÉP THẺ"
+                android:textColor="#FF9800"
+                app:strokeColor="#FF9800"
+                app:icon="@android:drawable/ic_menu_sort_by_size"
+                app:cornerRadius="20dp" />
+        </LinearLayout>
+
+    </RelativeLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <ImageButton
+            android:id="@+id/btnBackQuiz"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            app:tint="#333333" />
+
+        <ProgressBar
+            android:id="@+id/quizProgressBar"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_toEndOf="@id/btnBackQuiz"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:progressDrawable="@drawable/custom_progress_bar"
+            android:max="100"
+            android:progress="0" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtQuizWord"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:gravity="center"
+                android:layout_marginTop="20dp"/>
+
+            <LinearLayout
+                android:id="@+id/layoutQuizHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="15dp"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/txtQuizExample"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="16sp"
+                    android:textColor="#666666"
+                    android:textStyle="italic" />
+                <TextView
+                    android:id="@+id/txtQuizExTranslation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="14sp"
+                    android:textColor="#999999"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutMultipleChoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="30dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chọn nghĩa đúng:"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="#757575"/>
+                <Button android:id="@+id/btnOpt1" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="10dp" android:textAllCaps="false" app:cornerRadius="12dp"/>
+                <Button android:id="@+id/btnOpt2" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="10dp" android:textAllCaps="false" app:cornerRadius="12dp"/>
+                <Button android:id="@+id/btnOpt3" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="10dp" android:textAllCaps="false" app:cornerRadius="12dp"/>
+                <Button android:id="@+id/btnOpt4" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="55dp" android:textAllCaps="false" app:cornerRadius="12dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutTrueFalse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:visibility="gone"
+                android:layout_marginTop="30dp">
+                <Button android:id="@+id/btnTrue" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:text="ĐÚNG (O)" android:backgroundTint="#4CAF50" android:layout_marginEnd="8dp" app:cornerRadius="12dp"/>
+                <Button android:id="@+id/btnFalse" android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:text="SAI (X)" android:backgroundTint="#F44336" app:cornerRadius="12dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="30dp">
+                <EditText android:id="@+id/editQuizInput" android:layout_width="match_parent" android:layout_height="60dp" android:hint="Gõ từ tiếng Hàn..." android:gravity="center" android:background="@drawable/edittext_bg" android:inputType="text"/>
+                <Button android:id="@+id/btnSubmitInput" android:layout_width="match_parent" android:layout_height="55dp" android:text="XÁC NHẬN" android:layout_marginTop="15dp" app:cornerRadius="12dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:gravity="center"
+                android:padding="10dp"
+                android:layout_marginTop="20dp">
+                <TextView android:id="@+id/txtFeedbackStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chính xác!" android:textSize="24sp" android:textStyle="bold" android:layout_marginBottom="5dp"/>
+                <TextView android:id="@+id/txtCorrectAnswer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đáp án: ..." android:textSize="18sp" android:textColor="#333333" android:gravity="center"/>
+
+                <Button
+                    android:id="@+id/btnForceCorrect"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tôi đã trả lời đúng từ này"
+                    android:textColor="#757575"
+                    android:layout_marginTop="15dp"
+                    android:visibility="gone"/>
+
+                <Button android:id="@+id/btnNextQuestion" android:layout_width="match_parent" android:layout_height="55dp" android:text="TIẾP THEO" android:layout_marginTop="20dp" app:cornerRadius="15dp" android:backgroundTint="#2196F3"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

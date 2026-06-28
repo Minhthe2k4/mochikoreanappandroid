@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="12dp">
+
+    <!-- Header: Close, Timer, Sound, Settings -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp">
+
+        <ImageButton
+            android:id="@+id/btnBackMatch"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close"
+            app:tint="#5C6BC0" />
+
+        <TextView
+            android:id="@+id/txtTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="30,0"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#5C6BC0" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/btnToggleSound"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_volume_up"
+                app:tint="#5C6BC0" />
+            <ImageButton
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_manage"
+                app:tint="#5C6BC0" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Grid 3 cột x 4 hàng (Tổng 12 thẻ cho 6 cặp) -->
+    <androidx.gridlayout.widget.GridLayout
+        android:id="@+id/matchGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:columnCount="3"
+        app:rowCount="4"
+        app:alignmentMode="alignMargins"
+        app:columnOrderPreserved="false" />
+
+    <Button
+        android:id="@+id/btnResetGame"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="CHƠI VÁN MỚI"
+        android:layout_marginTop="10dp"
+        app:cornerRadius="28dp"
+        android:backgroundTint="#5C6BC0"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"/>
+
+</LinearLayout>

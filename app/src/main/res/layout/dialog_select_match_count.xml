@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/rounded_dialog_bg"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Thiết lập ván chơi"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tổng số từ muốn ôn tập"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#5C6BC0"
+        android:layout_gravity="start"
+        android:layout_marginBottom="8dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="30dp">
+
+        <EditText
+            android:id="@+id/editTotalCount"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:hint="Nhập số từ (VD: 20)"
+            android:inputType="number"
+            android:background="@drawable/edittext_bg"
+            android:paddingHorizontal="16dp"
+            android:textSize="15sp"
+            android:layout_marginEnd="12dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTotalAll"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="80dp"
+            android:layout_height="55dp"
+            android:text="Hết"
+            app:cornerRadius="12dp"
+            app:strokeColor="#5C6BC0"
+            android:textColor="#5C6BC0"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnStartMatchNow"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="BẮT ĐẦU CHƠI"
+        android:backgroundTint="#5C6BC0"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        app:cornerRadius="28dp"/>
+
+</LinearLayout>

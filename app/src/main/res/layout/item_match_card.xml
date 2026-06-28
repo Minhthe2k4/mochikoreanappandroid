@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/matchCardRoot"
+    android:layout_width="0dp"
+    android:layout_height="110dp"
+    android:layout_margin="4dp"
+    app:layout_columnWeight="1"
+    app:cardCornerRadius="4dp"
+    app:cardElevation="1dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#D1D9E6">
+
+    <TextView
+        android:id="@+id/txtMatchContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="6dp"
+        android:text="학교"
+        android:textColor="#333333"
+        android:textSize="11sp"
+        android:lineSpacingExtra="1dp" />
+
+</com.google.android.material.card.MaterialCardView>
